@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.3' // 추가 - 프로젝트에 사용할 플로그인인 스프링 부트 플러그인 'org.springframework.boot
+    id 'io.spring.dependency-management' version '1.1.7'  // 추가 - 스프링의 의존성을 자동으로 관리
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+//sourceCompatibility = 21
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    //testImplementation platform('org.junit:junit-bom:6.0.0')
+    //testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.springframework.boot:spring-boot-starter-web' // 웹 관련 기능 제공
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'// 테스트 기능 제공
+    //implementation 'mysql:mysql-connector-j'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 2. 롬복 (Lombok - 게터, 빌더 등 자동 생성)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 테스트 환경에서도 롬복을 쓰기 위한 설정 (선택)
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+test {
+    useJUnitPlatform()
+}
